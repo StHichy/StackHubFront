@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
     // --- toggle portfólio ---
     const toggleBtn = document.getElementById("togglePortfolio");
     const closeBtn = document.getElementById("closePortfolio");
@@ -7,13 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const cardPrincipal = document.querySelector(".card-principal");
 
     closeBtn.addEventListener("click", (e) => {
-        e.stopPropagation(); // não é estritamente necessário aqui, mas mantém seguro
+        e.stopPropagation();
         portfolioCard.hidden = true;
         cardPrincipal.hidden = false;
     });
 
     toggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation(); // mantém apenas no toggle
+        e.stopPropagation();
         portfolioCard.hidden = !portfolioCard.hidden;
 
         if (window.innerWidth < 1025) {
@@ -43,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const ROTATION_FACTOR = 0.05;
     const EXIT_DURATION = 300;
 
-    // evita drag em botões internos
     card.querySelectorAll("button").forEach(btn => {
         btn.addEventListener("pointerdown", e => e.stopPropagation(), true);
         btn.addEventListener("mousedown", e => e.stopPropagation(), true);
@@ -66,23 +64,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const rot = currentX * ROTATION_FACTOR;
         card.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rot}deg)`;
 
-        // sombra dinâmica
         const threshold = card.offsetWidth * 0.25;
         if (currentX > threshold / 2) {
-            // LIKE → verde
             card.style.boxShadow = "0px 0px 50px 1px rgba(0,255,0,0.6)";
         } else if (currentX < -threshold / 2) {
-            // DISLIKE → vermelho
             card.style.boxShadow = "0px 0px 50px 1px rgba(255,0,0,0.6)";
         } else if (currentY < -threshold / 2) {
-            // SUPERLIKE → roxo
             card.style.boxShadow = "0px 0px 50px 1px rgba(255,0,255,0.6)";
         } else {
-            // neutro
             card.style.boxShadow = "";
         }
     };
-
 
     const dispatchSwipeEvent = (dir) => {
         const ev = new CustomEvent("cardswipe", { detail: { direction: dir } });
@@ -119,8 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!dragging) return;
         dragging = false;
         card.classList.remove("swiping");
-
-        // reseta sombra
         card.style.boxShadow = "";
 
         const threshold = card.offsetWidth * 0.25;
@@ -138,7 +128,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // Pointer Events
     card.addEventListener("pointerdown", (e) => {
         pointerDown(e.clientX, e.clientY);
     });
@@ -147,7 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("pointercancel", pointerUp);
     card.addEventListener("pointerleave", () => dragging && pointerUp());
 
-    // Botões
     const triggerSwipe = (dir) => {
         currentY = 0;
         currentX = dir === "right" ? card.offsetWidth : dir === "left" ? -card.offsetWidth : 0;
@@ -162,27 +150,133 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // --- PERFIS + MENSAGEM ---
-    const profiles = [
-        { img: "imagens/programdor.jpg", name: "Carlinhos, 22" },
-        { img: "imagens/dev2.jpg", name: "Alexandre, 25" },
-        { img: "imagens/dev3.jpg", name: "Arthur, 28" }
-    ];
+    // --- PERFIS DINÂMICOS DA API ---
+    let profiles = [];
     let profileIndex = 0;
+
+    function calcularIdade(dataNasc) {
+        if (!dataNasc) return null;
+        const hoje = new Date();
+        const nascimento = new Date(dataNasc);
+        let idade = hoje.getFullYear() - nascimento.getFullYear();
+        const mes = hoje.getMonth() - nascimento.getMonth();
+        if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) {
+            idade--;
+        }
+        return idade;
+    }
 
     function loadProfile(index) {
         const photo = card.querySelector(".photo");
         const nameEl = card.querySelector(".name");
-        photo.style.backgroundImage = `url(${profiles[index].img})`;
-        nameEl.textContent = profiles[index].name;
+        const skillMainEl = card.querySelector(".principal-skill");
+        const skillsListEl = card.querySelector(".skill-list");
+        const bioEl = document.getElementById("biografia");
+        const senioridadeEl = document.getElementById("senioridade");
+
+        if (profiles.length > 0 && profiles[index]) {
+            const profile = profiles[index];
+
+            // Foto
+            if (profile.freelancer_foto && profile.freelancer_foto !== "http://127.0.0.1:8000/") {
+                photo.style.backgroundImage = `url(${profile.freelancer_foto})`;
+            } else {
+                photo.style.backgroundImage = `url("imagens/placeholder.jpg")`;
+            }
+
+            // Nome + idade + local
+            const idade = calcularIdade(profile.freelancer_data_nascimento);
+            const local = profile.freelancer_cidade && profile.freelancer_estado 
+                ? ` - ${profile.freelancer_cidade}/${profile.freelancer_estado}` 
+                : "";
+
+            nameEl.textContent = idade 
+                ? `${profile.user_name}, ${idade}${local}` 
+                : `${profile.user_name}${local}`;
+
+            // Habilidade principal
+            if (skillMainEl) {
+                skillMainEl.textContent = profile.freelancer_habilidade_principal 
+                    ? profile.freelancer_habilidade_principal 
+                    : "Não informada";
+            }
+
+            // Outras habilidades
+            if (skillsListEl) {
+                skillsListEl.innerHTML = ""; // limpa antes
+                if (profile.freelancer_habilidades) {
+                    const habilidades = profile.freelancer_habilidades.split(",");
+                    habilidades.forEach(hab => {
+                        const habTrim = hab.trim();
+
+                        // Cria a estrutura igual ao seu exemplo
+                        const wrapper = document.createElement("div");
+                        wrapper.className = "d-flex justify-content-between mt-2";
+                        wrapper.innerHTML = `
+                            <div class="infos ms-2 me-2">
+                                <h2 class="text-center">
+                                    <p style="font-size: 22px;" class="mt-1 ms-2 me-2">${habTrim}</p>
+                                </h2>
+                            </div>
+                        `;
+                        skillsListEl.appendChild(wrapper);
+                    });
+                }
+            }
+
+            // Biografia
+            if (bioEl) {
+                bioEl.textContent = profile.freelancer_biografia 
+                    ? profile.freelancer_biografia 
+                    : "Sem biografia cadastrada.";
+            }
+
+            // Senioridade
+            if (senioridadeEl) {
+                senioridadeEl.textContent = profile.freelancer_senioridade 
+                    ? profile.freelancer_senioridade 
+                    : "Não informada";
+            }
+
+        } else {
+            photo.style.backgroundImage = `url("imagens/placeholder.jpg")`;
+            nameEl.textContent = "Sem perfis disponíveis";
+            if (skillMainEl) skillMainEl.textContent = "";
+            if (skillsListEl) skillsListEl.innerHTML = "";
+            if (bioEl) bioEl.textContent = "";
+            if (senioridadeEl) senioridadeEl.textContent = "";
+        }
     }
 
-    // Modifique a função showMessage no JS
+    // --- AJAX FETCH PERFIS ---
+    fetch("http://127.0.0.1:8000/api/retorna_freelancers")
+        .then(response => response.json())
+        .then(data => {
+            if (data && data.data) {
+                profiles = data.data;
+                profileIndex = 0;
+                loadProfile(profileIndex);
+            }
+        })
+        .catch(err => {
+            console.error("Erro ao carregar perfis:", err);
+        });
+
+    // --- Swipe com perfis da API ---
+    card.addEventListener("cardswipe", (e) => {
+        const dir = e.detail.direction;
+        showMessage(dir);
+
+        if (profiles.length > 0) {
+            profileIndex = (profileIndex + 1) % profiles.length;
+            loadProfile(profileIndex);
+        }
+    });
+
+    // --- Mensagens (LIKE/NOPE/SUPER LIKE) ---
     function showMessage(type) {
         const msg = document.getElementById("swipeMessage");
         const centralMsg = document.getElementById("centralMessage");
-        
-        // Remove classes anteriores do body
         document.body.classList.remove('bg-dislike', 'bg-like', 'bg-superlike');
         
         if (type === "right") {
@@ -207,20 +301,9 @@ document.addEventListener("DOMContentLoaded", () => {
             centralMsg.classList.remove("show");
         }, 1500);
     }
-
-    // inicia com o primeiro
-    loadProfile(profileIndex);
-
-    // agora sim: só trata swipe
-    card.addEventListener("cardswipe", (e) => {
-        const dir = e.detail.direction;
-        showMessage(dir);
-
-        profileIndex = (profileIndex + 1) % profiles.length;
-        loadProfile(profileIndex);
-    });
 });
 
+// --- Hover efeitos ---
 const cardPhoto = document.querySelector(".card-photo");
 
 document.querySelector(".like").addEventListener("mouseenter", () => {

@@ -355,7 +355,11 @@ $(document).ready(function() {
                                     contentType: 'application/json',
                                     data: JSON.stringify({ email: email }),
                                     success: function() {
+                                        sessionStorage.setItem('pendingEmail', email);
                                         showAlert('success', 'Email enviado!', 'Verifique sua caixa de entrada.', false, 2000);
+                                        setTimeout(() => {
+                                            window.location.href = 'verifica-email.html';
+                                        }, 2000);
                                     },
                                     error: function() {
                                         showAlert('error', 'Erro', 'Não foi possível reenviar o email de verificação.');

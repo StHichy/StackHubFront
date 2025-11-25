@@ -88,16 +88,15 @@ $(document).ready(function() {
         $.ajax({
             url: 'http://127.0.0.1:8000/api/register',
             method: 'POST',
-            contentType: 'application/json',
-            dataType: 'json',
-            data: JSON.stringify({
-                name,
-                email,
-                password,
-                password_confirmation
-            }),
+                data: {
+                name:name,
+                email:email,
+                password:password,
+                password_confirmation:password_confirmation
+                },
             success: function(response) {
                 // se cadastro já retorna token (como no login)
+                console.log(response);
                 if (response.access_token) {
                     sessionStorage.setItem('jwt', response.access_token);
 
@@ -108,10 +107,12 @@ $(document).ready(function() {
                     }, 2000);
                 } else {
                     // se cadastro exige verificação de email
+                    sessionStorage.setItem('pendingEmail', email);
+                    
                     showAlert('success', 'Cadastro realizado!', 'Verifique seu email para confirmar sua conta.', false, 2500);
 
                     setTimeout(() => {
-                        window.location.href = 'login.html';
+                        window.location.href = 'verifica-email.html';
                     }, 2500);
                 }
             },

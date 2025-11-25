@@ -129,6 +129,18 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 3000);
     }
 
+    function updateHiddenInput() {
+        const textoTags = selectedTags.join(', ');
+        
+        // input hidden para enviar no formulário
+        hiddenInput.value = textoTags;
+
+        // input visível somente para exibir as tags
+        const textoInput = document.getElementById('habilidades');
+        textoInput.value = textoTags;
+    }
+
+
     // Inicializar
     updateCounter();
 });

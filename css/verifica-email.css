@@ -1,0 +1,26 @@
+body {
+    background: linear-gradient(135deg, #0a3d1d, #1a1a1a);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .verification-box {
+    max-width: 400px;
+    width: 100%;
+    background-color: #fff;
+  }
+  
+  .code-inputs .code-input {
+    width: 48px;
+    height: 58px;
+    font-size: 24px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  
+  .code-inputs .code-input:focus {
+    border-color: #1ab617;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem #1e871c36;
+  }
+  
