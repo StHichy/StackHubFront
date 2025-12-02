@@ -285,7 +285,7 @@ $(document).ready(function () {
         }
 
         const formData = new FormData(this);
-        formData.append('user_type', 'desenvolvedor');
+        formData.append('user_type', 'freelancer');
         formData.append('senioridade', senioridadeSelecionada);
 
         // Feedback visual de carregamento

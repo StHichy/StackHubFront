@@ -11,6 +11,7 @@ $(document).ready(function() {
     // Caso contrário, tenta recuperar dos cookies
     const token = getCookie('token');
     const userId = getCookie('user_id');
+    const user_type = getCookie('user_type');
     const validoAte = getCookie('valido_ate');
 
     if (!token || !userId || !validoAte) {
@@ -21,6 +22,7 @@ $(document).ready(function() {
         const authData = {
             token: token,
             userId: userId,
+            user_type: user_type,
             validoAte: validoAte
         };
         sessionStorage.setItem('authData', JSON.stringify(authData));

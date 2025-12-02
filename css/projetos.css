@@ -1,0 +1,140 @@
+:root {
+    --primary: #04ff00;
+    --dark-bg: #0F0F0F;
+    --card-bg: #3a3a3a;
+    --card-light: #4f4f4f;
+    --text-light: #ffffff;
+}
+
+body{
+    padding: 0px;
+}
+
+#main-content-projetos {
+    padding: 100px;
+    margin-left: auto;
+}
+
+.projeto-wrapper {
+    background: rgba(8, 8, 8, 0.8);
+    padding: 30px;
+    border-radius: 25px;
+    border: solid 1px;
+    border-color: #039b00;
+    box-shadow: 0px 0px 30px 1px rgba(0,0,0,0.75);
+}
+
+/* HEADER */
+.projeto-titulo {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.lista-projetos {
+    display: flex;
+    flex-direction: column;
+    height: 350px;
+    overflow-x: auto;
+    gap: 20px;
+}
+
+.projeto-card {
+    background: #515151;
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+}
+
+.projeto-card h5 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.projeto-card p {
+    font-size: 1rem;
+}
+
+/* Botão Criar Novo Projeto */
+#criarProjetoBtn {
+    background-color: var(--primary);
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all 0.3s;
+    width: 30%;
+}
+
+#criarProjetoBtn:hover {
+    background-color: #039b00;
+}
+
+/* Modal - Criar Novo Projeto */
+.modal-content {
+    background-color: #2a2a2a;
+    color: white;
+    border-radius: 40px;
+    
+}
+
+.modal-header {
+    background-color: #333;
+    border-bottom: 2px solid #555;
+    width: 150%;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: aliceblue;
+}
+
+.modal-body {
+    background-color: #444;
+    padding: 25px;
+    width: 150%;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.form-control {
+    background-color: #c8bbbb;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.form-control:focus {
+    background-color: #666;
+    border-color: var(--primary);
+}
+
+button[type="button"] {
+    background-color: #888;
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+    width: 50%;
+}
+
+button[type="button"]:hover {
+    background-color: #777;
+}
+
+button[type="submit"] {
+    background-color: var(--primary);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+    width: 50%;
+}
+
+button[type="submit"]:hover {
+    background-color: #039b00;
+}
+

@@ -1,0 +1,234 @@
+:root {
+    --primary: #04ff00;
+    --dark-bg: #0F0F0F;
+    --card-bg: #3a3a3a;
+    --card-light: #4f4f4f;
+    --text-light: #ffffff;
+}
+
+#main-content-tarefas {
+    padding: 40px;
+    margin-left: auto;
+}
+
+.tarefas-wrapper {
+    width: auto;
+    background: rgba(1, 12, 3, 0.8);
+    padding: 30px;
+    border-radius: 25px;
+    margin-left: 4%;
+    border: solid 1px;
+    border-color: #039b00;
+    box-shadow: 0px 0px 30px 1px rgba(0,0,0,0.75);
+}
+
+/* HEADER */
+.tarefas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #636363;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.tarefas-titulo {
+    margin: 0;
+    font-weight: bold;
+    color: whitesmoke;
+}
+
+.tarefas-dropdown {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* LISTA DE TAREFAS */
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarefa-card {
+    background: #515151;
+    padding: 15px 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.tarefa-card input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.tarefa-info h5 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.tarefa-info span {
+    font-size: 0.9rem;
+    color: #dcdcdc;
+}
+
+.prazo {
+    margin-left: auto;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Concluído */
+.tarefa-card.concluida {
+    background: #2d5f2d;
+    opacity: 0.8;
+    text-decoration: line-through;
+}
+
+/* Upload de Arquivo */
+.upload-arquivo {
+    margin-top: 30px;
+    background: #3e3e3e;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.upload-arquivo input[type="file"] {
+    background: #515151;
+    color: #fff;
+    border: 1px solid #bbb;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+/* Modal - Criar Nova Tarefa (Padronizado com projetos.css) */
+.modal-content {
+    background-color: #2a2a2a;
+    color: white;
+    border-radius: 40px;
+}
+
+.modal-header {
+    background-color: #333;
+    border-bottom: 2px solid #555;
+    width: 100%;  /* Ajustado para 100% para evitar overflow em tarefas */
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: aliceblue;
+}
+
+.modal-body {
+    background-color: #444;
+    padding: 25px;
+    width: 100%;  /* Ajustado para 100% para evitar overflow em tarefas */
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.form-control {
+    background-color: #c8bbbb;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.form-control:focus {
+    background-color: #666;
+    border-color: var(--primary);
+}
+
+button[type="button"] {
+    background-color: #888;
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+    width: 50%;
+}
+
+button[type="button"]:hover {
+    background-color: #777;
+}
+
+button[type="submit"] {
+    background-color: var(--primary);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+    width: 50%;
+}
+
+button[type="submit"]:hover {
+    background-color: #039b00;
+}
+
+#criarTarefaBtn {
+    background-color: var(--primary);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.input-with-symbol {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-bottom: 10px;
+        }
+
+     
+
+        .input-with-symbol input {
+            width: 100%;
+            padding: 10px 12px 10px 10px; /* <-- padding-left aumentado para não sobrepor o ícone */
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0px 18px 18px 0px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-with-symbol input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+        }
+
+        .input-with-symbol input::placeholder {
+            color: #999;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+
+        input::placeholder {
+        color: #999;        
+        font-style: italic;  
+        font-weight: 600;    
+        padding-left: 10px;
+        opacity: 1;          
+        }
+        textarea::placeholder {
+        color: #999;        
+        font-style: italic;  
+        font-weight: 600;    
+        padding-left: 10px;
+        opacity: 1;          
+        }

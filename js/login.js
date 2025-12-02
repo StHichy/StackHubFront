@@ -281,12 +281,14 @@ $(document).ready(function() {
 
                     document.cookie = "token=" + response.access_token + "; path=/; max-age=" + maxAge;
                     document.cookie = "user_id=" + response.user_id + "; path=/; max-age=" + maxAge;
+                    document.cookie = "user_type=" + response.user_type + "; path=/; max-age=" + maxAge;
                     document.cookie = "valido_ate=" + response.valido_ate + "; path=/; max-age=" + maxAge;
 
                     // (Opcional) Ainda salva no sessionStorage, se desejar
                     const authData = {
                         token: response.access_token,
                         userId: response.user_id,
+                        user_type: response.user_type,
                         validoAte: response.valido_ate
                     };
                     sessionStorage.setItem('authData', JSON.stringify(authData));

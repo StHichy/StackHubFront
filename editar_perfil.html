@@ -1,5 +1,6 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,12 +10,15 @@
     <link rel="stylesheet" href="css/editar_perfil.css">
     <title>Stack Hub</title>
 </head>
+
 <body>
     <div id="centralMessage" class="central-message"></div>
-    <div class="sidebars-container">
+<div class="sidebars-container">
         <div class="lil_sidebar">
             <div class="icon mt-4" title="Dashboard">
-                <img style="width: 50px;" src="imagens/StackHub (1).png" alt="">
+                <a href="/swap.html">
+                    <img style="width: 50px;" src="imagens/StackHub (1).png" alt="">
+                </a>
             </div>
             <div class="icon" title="mensagem" id="conversa">
                 <i class="fas fa-comments"></i>
@@ -23,32 +27,31 @@
                 <i class="fas fa-envelope"></i>
             </div>
             <div class="icon" title="Projetos">
-                <i class="fas fa-folder"></i>
+                <a href="projetos.html" style="text-decoration: none; color: white;">
+                    <i class="fas fa-folder"></i>
+                </a>
             </div>
             <div class="icon" title="tarefas">
                 <a href="projetos.html" style="text-decoration: none; color: white;">
-                <i class="fas fa-tasks"></i>
+                    <i class="fas fa-tasks"></i>
                 </a>
-            </div>
-            <div class="icon" title="Equipes">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="icon" title="Calendário">
-                <i class="fas fa-calendar"></i>
             </div>
             <div class="icon dropdown" title="Perfil" style="margin-top: auto;">
                 <i class="fas fa-circle-user" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;"></i>
                 <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item" href="editar.html">Editar</a></li>
-                    <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                    <li><a class="dropdown-item" href="editar_perfil.html">Editar</a></li>
+                    <li><button class="dropdown-item" id="logoutBtn">Logout</button></li>
                 </ul>
             </div>
             <div class="icon" title="Configurações">
                 <i class="fas fa-cog"></i>
             </div>
             <div class="icon" title="Configurações">
-                <i class="fas fa-question-circle"></i>
+                <a href="Faq.html" style="text-decoration: none; color: white;">
+                    <i class="fas fa-question-circle"></i>
+                </a>
             </div>
+
         </div>
         
         <div class="sidebar">
@@ -86,72 +89,129 @@
         </div>
     </div>
 
-    <div class="main-content d-flex justify-content-end align-items-center">
+
+    <div class="main-content d-flex justify-content-end ">
+
+<div class="card card-principal me-5 p-3 text-light glass-card" style="width: 500px; height: 540px;">
+    <button id="nextBtn" class="btn btn-primary position-absolute"
+        style="top: 10px; right: 10px; border-radius: 50%;">
+    <i class="fa-solid fa-arrow-right"></i>
+</button>
+
+  <h4 class="text-center mb-3">Editar Perfil</h4>
+
+  <div class="profile-photo">
+    <img id="profileImage" src="https://via.placeholder.com/150">
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+  <button class="btn btn-link text-primary mt-2" onclick="document.getElementById('fileInput').click();">
+    Alterar foto do perfil
+  </button>
+<div class="profile-fields"></div>
+  <input id="Nome" type="text" class="form-control mb-2" placeholder="Nome">
+  <input id="Idade" type="number" class="form-control mb-2" placeholder="Idade">
+
+  <label class="mt-2">Nível:</label>
+  <div id="nivelInput" class="mb-2">
+    <input type="radio" id="junior" name="nivel" value="junior">
+    <label for="junior">Júnior</label>
+
+    <input type="radio" id="pleno" name="nivel" value="pleno">
+    <label for="pleno">Pleno</label>
+
+    <input type="radio" id="senior" name="nivel" value="senior">
+    <label for="senior">Sênior</label>
+
+    <input type="radio" id="especialista" name="nivel" value="especialista">
+    <label for="especialista">Especialista</label>
+  </div>
+
+  <input list="profissoes" id="profissao" class="form-control mb-2" placeholder="Profissão">
+  <datalist id="profissoes">
+    <option value="Desenvolvedor Front-end">
+    <option value="Desenvolvedor Back-end">
+    <option value="Desenvolvedor Full Stack">
+    <option value="Programador Freelancer">
+    <option value="Web Designer">
+    <option value="UI/UX Designer">
+    <option value="Engenheiro de Software">
+    <option value="Especialista em WordPress">
+    <option value="Desenvolvedor de E-commerce">
+    <option value="Desenvolvedor de Aplicativos Web">
+  </datalist>
+
+  <input type="text" id="skillsInput" class="form-control mb-2" placeholder="Skills (separe por vírgula)">
+
+  <button type="button" id="salvarBtn" class="btn btn-success w-100">Salvar</button>
+
+
+</div>
+
         <!-- Card principal -->
-        <div class="card card-principal  me-5">
-            <div class="card-photo" id="swipeCard" style="margin-left: auto;margin-right: auto;">
-                <div class="photo"></div>
-                <div class="card-photo-half-1 d-flex justify-content-end">
-                    <button class="btn btn-dark more-button d-flex align-items-center justify-content-center mt-2 me-2" id="togglePortfolio">
-                        <i class="fa-solid fa-plus" style="font-size: 30px;"></i>
-                    </button>
+<div class="card card-principal me-5" id="previewCard">
+    <div class="card-photo" id="swipeCard" style="margin-left: auto;margin-right: auto;">
+        <div class="photo"></div>
+        <div class="card-photo-half-1 d-flex justify-content-end">
+            <button class="btn btn-dark more-button d-flex align-items-center justify-content-center mt-2 me-2"
+                id="togglePortfolio">
+                <i class="fa-solid fa-plus" style="font-size: 30px;"></i>
+            </button>
+        </div>
+
+        <div class="card-photo-half-2">
+            <div style="height: 18%;"></div>
+            <div>
+                <div class="ms-2">
+                    <i class="fa-solid fa-circle" style="font-size: 10px;color: rgb(0, 208, 0);"></i>
+                    <strong><small style="color:white">online</small></strong>
+                </div>
+                <div class="ms-2 me-2 d-flex justify-content-between">
+                    <h2 class="name" id="previewNome">Carlinhos, 22</h2>
+                    <strong><small style="color:white" id="previewNivel">junior</small></strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <div class="profisao ms-2 me-2">
+                        <h2 class="text-center" id="previewProfissao">Dev Java</h2>
+                    </div>
                 </div>
 
-                <div class="card-photo-half-2">
-                    <div style="height: 18%;"></div>
-                    <div>
-                        <div class="ms-2">
-                            <i class="fa-solid fa-circle" style="font-size: 10px;color: rgb(0, 208, 0);"></i>
-                            <strong><small style="color:white">online</small></strong>
-                        </div>
-                        <div class="ms-2 me-2 d-flex justify-content-between">
-                            <h2 class="name">Carlinhos, 22</h2>
-                            <strong><small style="color:white">junior</small></strong>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <div class="profisao ms-2 me-2"><h2 class="text-center">Dev Java</div>
-                        </div>
+                <!-- Skills-->
+                <div class="d-flex flex-wrap mt-2 ms-2 me-2 skills-container" id="previewSkills">
+                    <span class="badge bg-primary me-1 mb-1">Html 5</span>
+                    <span class="badge bg-success me-1 mb-1">Javascript</span>
+                    <span class="badge bg-warning text-dark me-1 mb-1">Css</span>
+                </div>
 
-
-                        <div class="d-flex">
-                            <div class="d-flex justify-content-between mt-2">
-                                <div class="infos ms-2 me-2"><h2 class="text-center"><p style="font-size: 22px;" class="mt-1 ms-2 me-2">Html 5</p></div>
-                            </div>
-                            <div class="d-flex justify-content-between mt-2">
-                                <div class="infos me-2"><h2 class="text-center"><p style="font-size: 22px;" class="mt-1 ms-2 me-2">Javascript</p></div>
-                            </div>
-                            <div class="d-flex justify-content-between mt-2">
-                                <div class="infos me-2"><h2 class="text-center"><p style="font-size: 22px;" class="mt-1 ms-2 me-2">Css</p></div>
-                            </div>
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-between mt-2">
+                        <div class="infos ms-2 me-2" style="border:none">
+                            <h2 class="text-center">
+                                <p style="font-size: 22px;" class="mt-1 ms-2 me-2">58 avaliações</p>
                         </div>
-
-
-                        <div class="d-flex justify-content-between">
-                            <div class="d-flex justify-content-between mt-2">
-                                <div class="infos ms-2 me-2" style="border:none"><h2 class="text-center"><p style="font-size: 22px;" class="mt-1 ms-2 me-2">58 avaliações</p></div>
-                            </div>
-                            <div class="d-flex justify-content-between mt-2">
-                                <div class="me-2"><h2 class="text-center">
-                                    <p style="font-size: 22px;" class="mt-1 ms-2 me-2">
-                                        <i class="fa-solid fa-star" style="color: yellow;"></i>
-                                        <i class="fa-solid fa-star" style="color: yellow;"></i>
-                                        <i class="fa-solid fa-star" style="color: yellow;"></i>
-                                        <i class="fa-solid fa-star" style="color: yellow;"></i>
-                                        <i class="fa-solid fa-star-half-stroke" style="color: yellow;"></i>
-                                    </p>
-                                </div>
-                            </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <div class="me-2">
+                            <h2 class="text-center">
+                                <p style="font-size: 22px;" class="mt-1 ms-2 me-2">
+                                    <i class="fa-solid fa-star" style="color: yellow;"></i>
+                                    <i class="fa-solid fa-star" style="color: yellow;"></i>
+                                    <i class="fa-solid fa-star" style="color: yellow;"></i>
+                                    <i class="fa-solid fa-star" style="color: yellow;"></i>
+                                    <i class="fa-solid fa-star-half-stroke" style="color: yellow;"></i>
+                                </p>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
+    </div>
+</div>
 
         <!-- Card Portfólio (oculto inicialmente) -->
         <div class="card me-5 portfolio-card" hidden>
             <div class="d-flex align-items-center">
-                <button class="btn btn-dark more-button d-flex align-items-center justify-content-center" id="closePortfolio" style="width: 50px;height: 50px;">
+                <button class="btn btn-dark more-button d-flex align-items-center justify-content-center"
+                    id="closePortfolio" style="width: 50px;height: 50px;">
                     <i class="fa-solid fa-close" style="font-size: 20px;"></i>
                 </button>
                 <h1 class="text-center mt-2 ms-2">Portfólio</h1>
@@ -160,13 +220,16 @@
         </div>
     </div>
     <div id="swipeMessage" class="swipe-message"></div>
+
+
+
 </body>
 <script src="js/editar_perfil.js"></script>
-
+   
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <!-- //QUANDO TIVER BACK DEIXAR DESCOMENTADO
     <script src="js/middleware.js"></script>
     <script src="js/logout.js"></script>
 -->
-</html>

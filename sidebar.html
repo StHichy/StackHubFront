@@ -11,10 +11,12 @@
 </head>
 <body>
     <div id="centralMessage" class="central-message"></div>
-    <div class="sidebars-container">
+<div class="sidebars-container">
         <div class="lil_sidebar">
             <div class="icon mt-4" title="Dashboard">
-                <img style="width: 50px;" src="imagens/StackHub (1).png" alt="">
+                <a href="/swap.html">
+                    <img style="width: 50px;" src="imagens/StackHub (1).png" alt="">
+                </a>
             </div>
             <div class="icon" title="mensagem" id="conversa">
                 <i class="fas fa-comments"></i>
@@ -23,33 +25,31 @@
                 <i class="fas fa-envelope"></i>
             </div>
             <div class="icon" title="Projetos">
-                <i class="fas fa-folder"></i>
+                <a href="projetos.html" style="text-decoration: none; color: white;">
+                    <i class="fas fa-folder"></i>
+                </a>
             </div>
             <div class="icon" title="tarefas">
                 <a href="projetos.html" style="text-decoration: none; color: white;">
-                <i class="fas fa-tasks"></i>
+                    <i class="fas fa-tasks"></i>
                 </a>
-            </div>
-            <div class="icon" title="Equipes">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="icon" title="Calendário">
-                <i class="fas fa-calendar"></i>
             </div>
             <div class="icon dropdown" title="Perfil" style="margin-top: auto;">
                 <i class="fas fa-circle-user" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;"></i>
-                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="profileDropdown">
-                        <li><a class="dropdown-item" href="editar.html">Editar</a></li>
-                        <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
-                    </ul>
+                <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="editar_perfil.html">Editar</a></li>
+                    <li><button class="dropdown-item" id="logoutBtn">Logout</button></li>
+                </ul>
             </div>
-
             <div class="icon" title="Configurações">
                 <i class="fas fa-cog"></i>
             </div>
             <div class="icon" title="Configurações">
-                <i class="fas fa-question-circle"></i>
+                <a href="Faq.html" style="text-decoration: none; color: white;">
+                    <i class="fas fa-question-circle"></i>
+                </a>
             </div>
+
         </div>
         
         <div class="sidebar">
@@ -87,7 +87,6 @@
         </div>
     </div>
 
-    <div class="main-content d-flex justify-content-center align-items-center">
 
 
 

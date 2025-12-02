@@ -395,5 +395,76 @@ body {
         padding: 20px;
     }
 
-    
+   
 }
+
+.profile-photo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .profile-photo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #28dc10;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .profile-photo img:hover {
+    opacity: 0.8;
+  }
+
+  .glass-card {
+  background: rgba(255, 255, 255, 0.096); /* fundo transparente */
+  backdrop-filter: blur(10px);           /* desfoca o fundo */
+  -webkit-backdrop-filter: blur(10px);   /* compatibilidade Safari */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-control{
+    border-radius: 3px 25px 25px 3px;
+}
+
+ #nivelInput {
+            display: flex;
+            justify-content: space-between;
+            gap: 0;
+            padding: 5px 5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-bottom: 18PX;
+        }
+
+        #nivelInput label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            padding-left: 38px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #ffffff;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+
+        #nivelInput label:hover {
+            color: #35eb25;
+        }
+       
+
+        #nivelInput input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+            color: #35eb25;
+        }

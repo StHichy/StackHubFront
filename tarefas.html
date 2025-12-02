@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas | StackHub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/tarefas.css">
+
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <div class="main-content" id="main-content-tarefas">
+
+        <div class="tarefas-wrapper">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="tarefas-titulo">Tarefas - Projeto A</h2>
+                <button class="btn btn-success" id="criarTarefaBtn">
+                    <i class="fas fa-plus"></i> Criar Nova Tarefa
+                </button>
+            </div>
+
+            <div class="lista-tarefas">
+                <div class="tarefa-card">
+                    <input type="checkbox" class="check">
+                    <div class="tarefa-info">
+                        <h5>Item A</h5>
+                        <span>Tarefa de: Paulinho</span>
+                    </div>
+                    <div class="prazo">
+                        Prazo: 02/10/2025
+                    </div>
+                </div>
+
+                <div class="tarefa-card">
+                    <input type="checkbox" class="check">
+                    <div class="tarefa-info">
+                        <h5>Item B</h5>
+                        <span>Tarefa de: Paulinho</span>
+                    </div>
+                    <div class="prazo">
+                        Prazo: 02/10/2025
+                    </div>
+                </div>
+
+                <div class="tarefa-card">
+                    <input type="checkbox" class="check">
+                    <div class="tarefa-info">
+                        <h5>Item C</h5>
+                        <span>Tarefa de: Paulinho</span>
+                    </div>
+                    <div class="prazo">
+                        Prazo: 02/10/2025
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-arquivo">
+                <label for="upload">Enviar Arquivo:</label>
+                <input type="file" id="upload">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="criarTarefaModal" tabindex="-1" aria-labelledby="criarTarefaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="criarTarefaModalLabel">Criar Nova Tarefa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 10%; background-color: crimson;"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formCriarTarefa">
+                        <div class="input-with-symbol">
+                            <label for="nomeTarefa" class="form-label" style="color: aliceblue;">Nome da Tarefa</label>
+                            <input type="name" name="nomeTarefa" placeholder="Nome da Tarefa" required>
+                        </div>
+                        <div class="input-with-symbol">
+                            <label for="responsavel" class="form-label" style="color: aliceblue;">Atribuir Tarefa à</label>
+                            <input type="text" class="form-control" id="responsavel" name="responsavel" placeholder="Ex: Paulinho" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="prazo" class="form-label " style="color: aliceblue;">Prazo de Entrega:</label>
+                            <input class="ms-2" type="date" name="prazo" placeholder="Prazo" required>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-danger me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-success ms-2">Criar Tarefa</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="js/sidebar.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/tarefas.js"></script>
+
+</body>
+</html>

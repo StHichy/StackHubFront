@@ -1,187 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | StackHub</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/dev-cadastro.css">
     
-    <title>Stack Hub</title>
+    <link rel="stylesheet" href="css/sidebar.css"> 
+    <link rel="stylesheet" href="css/projetos.css">
+
 </head>
-<style>
-
-    body{
-        background-color: #d9d9d9;
-    }
-
-    .dropdown-toggle {
-        background: linear-gradient(to right, #1e321b, #68d355, #29770a, #0a7713, #3f8a2a, #46770a);
-        background-size: 250%;
-        background-position: left;
-        border: none;
-        color: #ffffff;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 20px;
-        cursor: pointer;
-        transition: all 0.4s ease;
-        border-radius: 8px;
-        box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
-        max-width: 94%;
-    }
-
-    .dropdown-toggle:hover {
-        transform: translateY(-5px);
-        background-position: right;
-    }
-
-    .dropdown-menu {
-        background-color: #6aff1f;
-        border-radius: 8px;
-        padding: 10px;
-        color: white;
-        max-width: 65%;
-         margin-top: 10px; /* Garantir espaÃ§o entre o botÃ£o e o dropdown */
-    z-index: 1050;  /
-    }
-
-    .form-check-label{
-        margin-left:10px ;
-    }
-    
-
-</style>
-
 <body>
-      <div  id="sidebar-container"></div>
 
-  <div class="main-content d-flex flex-column justify-content-start align-items-center mt-3 position-relative">
-    <div class="dropdown w-100 mb-3" style="margin-left:115px;">
-        <button class="btn btn-secondary dropdown-toggle w-100 d-flex justify-content-between align-items-center"
-            type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height:80px;">
-            <strong>Projeto A</strong>
-            <span class="badge bg-light text-dark ms-auto">Prazo 12/10/2025</span>
-        </button>
-        <!-- Adicionei a classe 'dropdown-menu-end' para alinhar o menu Ã  direita -->
-        <ul class="dropdown-menu p-3 w-100 dropdown-menu-end" style="background-color: #3b3b3b; margin-top: 10px;">
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check1">
-                        <label class="form-check-label" for="check1" style="color: white;">
-                            Item A
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
+    <div id="sidebar-container"></div> 
+
+    <div class="main-content" id="main-content-projetos">
+
+        <div class="projeto-wrapper">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="projeto-titulo" style="color: aliceblue;">Projetos</h2>
+                <button class="btn btn-success" id="criarProjetoBtn">
+                    <i class="fas fa-plus"></i> Criar Novo Projeto
+                </button>
+            </div>
+
+            <div class="lista-projetos">
+                <div class="d-flex me-3" style="flex-direction: column;gap: 20px;">
+
                 </div>
-            </li>
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check2">
-                        <label class="form-check-label" for="check2" style="color: white;">
-                            Item B
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
-                </div>
-            </li>
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                        <label class="form-check-label" for="check3" style="color: white;">
-                            Item C
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
-                </div>
-            </li>
-        </ul>
+                
+            </div>
+        </div>
+
     </div>
 
-    <div class="dropdown w-100 mb-3" style="margin-left:115px;">
-        <button class="btn btn-secondary dropdown-toggle w-100 d-flex justify-content-between align-items-center"
-            type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height:80px;">
-            <strong>Projeto B</strong>
-            <span class="badge bg-light text-dark ms-auto">Prazo 12/10/2025</span>
-        </button>
-        <ul class="dropdown-menu p-3 w-100 dropdown-menu-end" style="background-color: #3b3b3b; margin-top: 10px;">
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check4">
-                        <label class="form-check-label" for="check4" style="color: white;">
-                            Item A
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
+    <div class="modal fade" id="criarProjetoModal" tabindex="-1" aria-labelledby="criarProjetoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="criarProjetoModalLabel">Criar Novo Projeto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 10%; background-color: crimson;"></button>
                 </div>
-            </li>
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check5">
-                        <label class="form-check-label" for="check5" style="color: white;">
-                            Item B
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
-                </div>
-            </li>
-            <li>
-                <div class="form-check d-flex justify-content-between align-items-center">
-                    <div class="d-flex justify-content-end">
-                        <input class="form-check-input" type="checkbox" value="" id="check6">
-                        <label class="form-check-label" for="check6" style="color: white;">
-                            Item C
-                        </label>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <p class="text-white" style="font-size: 14px;">Tarefa de: Paulinho</p>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <p class="text-white" style="font-size: 12px;">Prazo: 02/10/2025</p>
-                    </div>
-                </div>
-            </li>
-        </ul>
-    </div>
-</div>
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script src="js/middleware.js"></script>
-</body>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="js/sidebar.js"></script>
+                <div class="modal-body">
+                    <form id="formCriarProjeto">
+                        <div class="input-with-symbol">
+                            <label for="descricao" class="form-label" style="color: aliceblue;">Nome do Projeto</label>
+                            <input type="name" name="nomeProjeto" placeholder="Nome do Projeto" required>
+                            <i class="icone"></i>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descricao" class="form-label" style="color: aliceblue;">Descrição</label>
+                            <textarea name="descricao" placeholder="Descricao" rows="7" required></textarea>
+                        </div>
+                        <div class="upload-arquivo mb-3">
+                            <label for="imagemProjeto" style="color: aliceblue;">Selecionar Imagem:</label>
+                            <input type="file" id="imagemProjeto" style="color: chartreuse;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="prazo" class="form-label " style="color: aliceblue;">Prazo de Entrega:</label>
+                            <input class="ms-2" type="date" name="prazo" placeholder="Prazo" required>
+                        </div>
+                        <div class="tags-container">
+                            <div class="tags-title">Selecione as habilidades requeridas (máximo 3)</div>
+                            
+                            <div class="available-tags" id="available-tags">
+                                <!-- As tags serão inseridas aqui via JavaScript -->
+                            </div>
+                            
+                            <div class="selected-tags-container" id="selected-tags">
+                                <!-- As tags selecionadas serão mostradas aqui -->
+                            </div>
+                            
+                            <div class="tags-counter" id="tags-counter">
+                                Selecionadas: 0/3
+                            </div>
+                            
+                            <input type="text" name="habilidades" id="hidden-habilidade-principal" hidden>
+                        </div>
+                        <div class="input-with-symbol">
+                            <input type="number" name="orcamento" placeholder="Orçamento" required>
+                            <i class="icone"></i>
+                        </div>
+                        <p>Nível de Experiência</p>
+                        <div class="senioridade-container">
+                            <input type="radio" id="junior" name="senioridade" value="junior" />
+                            <label for="junior">Júnior</label>
 
+                            <input type="radio" id="pleno" name="senioridade" value="pleno" />
+                            <label for="pleno">Pleno</label>
+
+                            <input type="radio" id="senior" name="senioridade" value="senior" />
+                            <label for="senior">Sênior</label>
+
+                            <input type="radio" id="especialista" name="senioridade" value="especialista" />
+                            <label for="especialista">Especialista</label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="anexos" class="form-label" style="color: aliceblue;">Anexos</label>
+                            <textarea name="anexos" placeholder="Anexos (Links)" rows="7" required></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-danger me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-success ms-2">Criar Projeto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editarProjetoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Projeto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 10%; background-color: crimson;"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formEditarProjeto">
+
+                        <input type="hidden" id="edit_id">
+
+                        <div class="input-with-symbol">
+                            <label class="form-label" style="color: aliceblue;">Nome do Projeto</label>
+                            <input type="text" id="edit_nome" placeholder="Nome do Projeto" >
+                            <i class="icone"></i>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: aliceblue;">Descrição</label>
+                            <textarea id="edit_descricao" placeholder="Descrição" rows="7" ></textarea>
+                        </div>
+
+                        <div class="upload-arquivo mb-3">
+                            <label style="color: aliceblue;">Imagem atual:</label><br>
+                            <img id="edit_preview" src="https://via.placeholder.com/150"
+                                style="width:150px; height:auto; border:1px solid #555; border-radius:6px; margin-bottom:10px;">
+                            
+                            <label for="edit_imagem" style="color: aliceblue;">Alterar imagem:</label>
+                            <input type="file" id="edit_imagem" style="color: chartreuse;">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: aliceblue;">Prazo de Entrega:</label>
+                            <input class="ms-2" type="date" id="edit_prazo" >
+                        </div>
+
+                        <div class="input-with-symbol">
+                            <input type="number" id="edit_orcamento" placeholder="Orçamento" >
+                            <i class="icone"></i>
+                        </div>
+
+                        <p style="color: aliceblue;">Nível de Experiência</p>
+                        <div class="senioridade-container">
+                            <input type="radio" id="edit_junior" name="edit_senioridade" value="junior">
+                            <label for="edit_junior">Júnior</label>
+
+                            <input type="radio" id="edit_pleno" name="edit_senioridade" value="pleno">
+                            <label for="edit_pleno">Pleno</label>
+
+                            <input type="radio" id="edit_senior" name="edit_senioridade" value="senior">
+                            <label for="edit_senior">Sênior</label>
+
+                            <input type="radio" id="edit_especialista" name="edit_senioridade" value="especialista">
+                            <label for="edit_especialista">Especialista</label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: aliceblue;">Anexos</label>
+                            <textarea id="edit_anexos" placeholder="Anexos (Links)" rows="7" ></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-danger me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-success ms-2">Salvar Alterações</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="main-content d-flex justify-content-center align-items-center">
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/projetos.js"></script>
+
+    <script src="js/habilidades.js"></script>
+    </body>
 </html>

@@ -113,13 +113,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setTimeout(() => {
         const token = sessionStorage.getItem('authData');
+        const user_type = getCookie('user_type');
 
         if (!token) {
             // Se não tiver token, volta para login
             window.location.href = 'welcome.html';
         } else {
-            // Se estiver logado, vai para a página principal
-            window.location.href = 'home.html'; // ou dashboard.html
+            if (user_type === "empresa" || user_type === "freelancer") {
+              window.location.href = "swap.html";
+              return;
+            } else {
+              window.location.href = "home.html";
+              return;
+            }
         }
     }, delay);
 });
